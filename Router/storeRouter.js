@@ -1,0 +1,11 @@
+const express = require('express')
+const Router = express.Router()
+const { createStore, getOneStore, getAllStores, updateStore, deletStore } = require('../Controller/storeController')
+const { storeValidator } = require('../middleware/middleware')
+const router = express.Router()
+router.post('/Store', storeValidator, createStore)
+Router.get('/getOne',getOneStore)
+Router.get('.getAll', getAllStores)
+Router.put('/update', updateStore)
+Router.delete('/deleteUser/:id', deletStore)
+module.exports = Router
